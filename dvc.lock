@@ -1,0 +1,46 @@
+schema: '2.0'
+stages:
+  generate_data:
+    cmd: python src/generate_data.py
+    deps:
+    - path: src/generate_data.py
+      hash: md5
+      md5: 6c6476959facb9913b8c4c8b217b0cd2
+      size: 541
+    outs:
+    - path: data/raw.csv
+      hash: md5
+      md5: 34776e27c929cbcea1329b303bdd3d68
+      size: 56283
+  create_features:
+    cmd: python src/create_features.py
+    deps:
+    - path: data/raw.csv
+      hash: md5
+      md5: 34776e27c929cbcea1329b303bdd3d68
+      size: 56283
+    - path: src/create_features.py
+      hash: md5
+      md5: 98748439a659fa1f3db0f2c7681dfa1c
+      size: 430
+    outs:
+    - path: data/features.csv
+      hash: md5
+      md5: 9f83dec1db510dcf177e37b031dfb087
+      size: 57657
+  train_model:
+    cmd: python src/train_model.py
+    deps:
+    - path: data/features.csv
+      hash: md5
+      md5: 9f83dec1db510dcf177e37b031dfb087
+      size: 57657
+    - path: src/train_model.py
+      hash: md5
+      md5: 679a2fb0c7164aa437ce4cfb30e9afc9
+      size: 855
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: e7ed066d3af9ad8c92ce6ca5a016f30a
+      size: 435057
